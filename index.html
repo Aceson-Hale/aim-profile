@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aceson Hale | Construction Technology Consultant</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="theme-toggle.js" defer></script>
+  <script src="visit-tally.js" defer></script>
 </head>
 <body>
   <header>
@@ -19,6 +21,7 @@
       <li><a href="#">Skills</a></li>
       <li><a href="#">Contact</a></li>
     </ul>
+    <button id="theme-toggle" type="button" aria-pressed="false">🌙 Dark mode</button>
   </nav>
 
   <main>
@@ -39,6 +42,11 @@
         <li><strong>AI-Assisted Estimating Support:</strong> Implementing document parsing and bid history analysis tools to accelerate takeoff speeds and bid preparation.</li>
         <li><strong>Construction Process Optimization:</strong> Auditing existing operational bottlenecks to map and implement pragmatic, high-ROI AI integration strategies.</li>
       </ul>
+    </section>
+
+    <section>
+      <h2>Visitors</h2>
+      <p>You are visitor number <span id="visitor-count">0</span> to this page.</p>
     </section>
 
     <section>
