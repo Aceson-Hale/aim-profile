@@ -10,6 +10,7 @@
   <script src="skills-toggle.js" defer></script>
   <script src="back-to-top.js" defer></script>
   <script src="reviews.js" defer></script>
+  <script src="scroll-reveal.js" defer></script>
 </head>
 <body>
   <header>
@@ -30,7 +31,7 @@
   <main>
     <section id="about">
       <h2>About</h2>
-      <p>
+      <p class="about-card">
         Construction AI Operations Specialist with a focus on bridging the gap between field teams and the back office. By automating manual workflows—from RFI tracking to change order processing—I help general contractors eliminate administrative bottlenecks, protect project margins, and accelerate timelines. Passionate about applying practical tech solutions to keep construction projects running on time and on budget.
       </p>
     </section>
@@ -52,9 +53,17 @@
       <h2>Customer Reviews</h2>
       <div class="review-carousel">
         <button id="review-prev" type="button" aria-label="Previous review">‹</button>
-        <blockquote id="review-display" class="review-card"></blockquote>
+        <div class="review-viewport">
+          <ul id="review-track" class="review-track"></ul>
+        </div>
         <button id="review-next" type="button" aria-label="Next review">›</button>
       </div>
+
+      <div class="review-search">
+        <label for="review-search-input">Search reviews</label>
+        <input type="search" id="review-search-input" name="review-search" placeholder="e.g. work orders, RFI tracking...">
+      </div>
+      <p id="review-count" class="review-count"></p>
 
       <form id="review-form">
         <p>

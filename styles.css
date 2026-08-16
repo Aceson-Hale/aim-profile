@@ -3,7 +3,7 @@
    ========================================================================== */
 
 :root {
-  --color-bg: #f7f6f3;         /* background */
+  --color-bg: #d9d6d0;         /* background */
   --color-text: #1c1c1c;       /* body text (near-black, not pure black) */
   --color-accent: #3b5b92;     /* headings, links, accents */
   --color-card-bg: #ffffff;    /* skills cards, form fields */
@@ -82,7 +82,17 @@ header {
   margin-bottom: 1.5rem;
   border-radius: 0.75rem;
   background: linear-gradient(135deg, var(--color-accent), #24314f);
+  background-size: 300% 300%;
+  animation: heroGradientShift 16s ease infinite;
   color: #ffffff;
+}
+
+@keyframes heroGradientShift {
+  0% { background-position: 0% 0%; }
+  31.25% { background-position: 100% 100%; }
+  50% { background-position: 100% 100%; }
+  81.25% { background-position: 0% 0%; }
+  100% { background-position: 0% 0%; }
 }
 
 header h1 {
@@ -167,7 +177,22 @@ section ul li {
   background-color: var(--color-card-bg);
   border-radius: 0.5rem;
   padding: 1rem;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-card {
+  background-color: var(--color-card-bg);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Card hover lift, shared across skills, about, and review cards */
+section ul li:hover,
+.about-card:hover,
+.review-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
 }
 
 /* ==========================================================================
@@ -181,14 +206,29 @@ section ul li {
   margin-bottom: 2rem;
 }
 
-.review-card {
+.review-viewport {
   flex: 1;
+  overflow: hidden;
+}
+
+.review-track {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  transition: transform 0.3s ease;
+}
+
+.review-card {
+  flex: 0 0 calc((100% - 2rem) / 3);
+  box-sizing: border-box;
   background-color: var(--color-card-bg);
   border-radius: 0.5rem;
   padding: 1.5rem;
   margin: 0;
-  min-height: 6rem;
-  transition: background-color 0.2s ease;
+  min-height: 10rem;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .review-card p {
@@ -221,6 +261,24 @@ section ul li {
 #review-prev:hover,
 #review-next:hover {
   border-color: var(--color-accent);
+}
+
+.review-search {
+  margin-bottom: 0.5rem;
+}
+
+.review-count {
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  opacity: 0.75;
+}
+
+.review-card mark {
+  background-color: #ffe58a;
+  color: #1c1c1c;
+  padding: 0 0.15em;
+  border-radius: 0.15em;
 }
 
 /* ==========================================================================
@@ -363,5 +421,38 @@ footer {
 
   button[type="submit"] {
     width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Scroll-in reveal
+   ========================================================================== */
+
+/* Only hide sections once JS confirms it's ready to reveal them again —
+   this way a blocked/failed script leaves content visible instead of stuck hidden. */
+body.reveal-ready main section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+body.reveal-ready main section.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  header {
+    animation: none;
+  }
+
+  body.reveal-ready main section {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
