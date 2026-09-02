@@ -140,6 +140,11 @@ nav a:hover {
   text-decoration: underline;
 }
 
+nav a.active {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
 #theme-toggle {
   background-color: var(--color-card-bg);
   color: var(--color-text);
@@ -279,6 +284,44 @@ section ul li:hover,
   color: #1c1c1c;
   padding: 0 0.15em;
   border-radius: 0.15em;
+}
+
+/* ==========================================================================
+   Pokémon lookup
+   ========================================================================== */
+
+.pokemon-card {
+  background-color: var(--color-card-bg);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  transition: background-color 0.2s ease;
+}
+
+.pokemon-image {
+  width: 8rem;
+  height: 8rem;
+  object-fit: contain;
+  border-radius: 50%;
+  background-color: var(--color-bg);
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.pokemon-name {
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.pokemon-stats {
+  color: var(--color-text);
+  margin-bottom: 0;
+}
+
+.pokemon-card-error .pokemon-stats,
+.pokemon-card-error p {
+  color: #b3261e;
 }
 
 /* ==========================================================================

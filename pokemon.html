@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokémon Lookup | Aceson Hale</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="scripts.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="https://placehold.co/200x200" alt="Profile photo of Aceson Hale">
+    <h1>Aceson Hale</h1>
+    <p>Helping construction teams automate workflows and eliminate administrative bottlenecks.</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="pokemon.html" class="active" aria-current="page">Pokémon</a></li>
+    </ul>
+    <button id="theme-toggle" type="button" aria-pressed="false">🌙 Dark mode</button>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Pokémon Lookup</h2>
+
+      <form id="pokemon-search-form">
+        <p>
+          <label for="pokemon-search-input">Pokémon name</label>
+          <input type="text" id="pokemon-search-input" name="pokemon-search" placeholder="e.g. charizard">
+        </p>
+        <p>
+          <button type="submit">Search</button>
+        </p>
+      </form>
+
+      <div id="pokemon-card" class="pokemon-card"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Aceson Hale. All rights reserved.</p>
+  </footer>
+
+  <button id="back-to-top" type="button" aria-label="Scroll to top">↑</button>
+</body>
+</html>

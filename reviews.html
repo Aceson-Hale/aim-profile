@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Reviews | Aceson Hale</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="scripts.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="https://placehold.co/200x200" alt="Profile photo of Aceson Hale">
+    <h1>Aceson Hale</h1>
+    <p>Helping construction teams automate workflows and eliminate administrative bottlenecks.</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="reviews.html" class="active" aria-current="page">Reviews</a></li>
+      <li><a href="pokemon.html">Pokémon</a></li>
+    </ul>
+    <button id="theme-toggle" type="button" aria-pressed="false">🌙 Dark mode</button>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Customer Reviews</h2>
+      <div class="review-carousel">
+        <button id="review-prev" type="button" aria-label="Previous review">‹</button>
+        <div class="review-viewport">
+          <ul id="review-track" class="review-track"></ul>
+        </div>
+        <button id="review-next" type="button" aria-label="Next review">›</button>
+      </div>
+
+      <div class="review-search">
+        <label for="review-search-input">Search reviews</label>
+        <input type="search" id="review-search-input" name="review-search" placeholder="e.g. work orders, RFI tracking...">
+      </div>
+      <p id="review-count" class="review-count"></p>
+
+      <form id="review-form">
+        <p>
+          <label for="review-author">Your name</label>
+          <input type="text" id="review-author" name="review-author" required>
+        </p>
+        <p>
+          <label for="review-quote">Your review</label>
+          <textarea id="review-quote" name="review-quote" required></textarea>
+        </p>
+        <p>
+          <button type="submit">Add Review</button>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Aceson Hale. All rights reserved.</p>
+  </footer>
+
+  <button id="back-to-top" type="button" aria-label="Scroll to top">↑</button>
+</body>
+</html>
